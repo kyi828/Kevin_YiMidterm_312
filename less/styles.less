@@ -1,0 +1,321 @@
+@import "race.less";
+@import "offroad.less";
+
+@header_width: 100%;
+@base_unit: 10px;
+@header_height: @base_unit * 10;
+@sm_device_width: 600px;
+@med_device_width: 1200px;
+
+@absolute_red: rgb(155, 28, 44);
+@rgb_red: #b31942;
+@absolute_blue: rgb(207, 30, 30);
+@rgb_blue: #3727ab;
+@absolute_white: rgb(255, 240, 240);
+@rgb_white: #fff;
+
+@card_width: @base_unit * 40;
+@card_height: @base_unit * 30;
+
+@zero: 0;
+@font_family: "Noto Sans";
+
+/* image  */
+@race_image_path: "../images/race/";
+@offroad_image_path: "../images/offroad/";
+
+html,
+body {
+    margin: @zero;
+    padding: @zero;
+    width: 100vw;
+    height: 100%;
+    font-family: @font_family;
+    background-color: @absolute_white;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    background-color: @absolute_blue;
+    color: @rgb_white;
+    width: @header_width;
+    height: @header_height;
+    text-align: center;
+}
+
+.navbar ul {
+    margin: @zero;
+    display: inline-block;
+}
+
+.navbar a {
+    padding: @base_unit;
+    text-decoration: none;
+    color: @rgb_white;
+    font-size: x-large;
+    height: 100%;
+    width: 100%;
+}
+
+.navbar a:hover {
+    background-color: @absolute_red;
+}
+
+li {
+    list-style-type: none;
+    display: inline;
+}
+
+.cards {
+    width: @card_width;
+    height: @card_height;
+}
+
+a[href="index.html"]::before {
+    content: "\1f3e0";
+    margin-right: 5px;
+}
+
+main {
+    width: @header_width;
+    height: auto;
+    margin: 4vh auto;
+    padding: 0;
+
+    display: flex;
+
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* Home page  */
+body.home main {
+  flex-direction: column;
+  align-items: center;
+}
+
+body.home main > div {
+  text-align: center;
+}
+
+body.home main > div:first-child p {
+  width: 60vw;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.form p { 
+  width: 100%;
+  margin: 10px 0;
+  text-align: center;
+}
+
+
+
+/* flip-card */
+.flip-card {
+    background-color: transparent;
+    width: 400px;
+    height: 300px;
+    perspective: 1000px;
+    margin: 20px auto;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.flip-card-front {
+    background-color: transparent;
+}
+
+.flip-card-back {
+    background-color: rgb(43, 200, 184);
+    color: rgb(29, 13, 13);
+    transform: rotateY(180deg);
+}
+
+.cards{
+  width: 90%;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+
+/* form sub */
+.form {
+  text-align: center;
+  margin: 500px auto 0 auto;
+  padding: 15px;
+  background-color: #edbbbbb3;
+  border-radius: 10px;
+  width: 50%;
+
+  h3 { color: #333; }
+  p  { color: #666; }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  input[type="email"] {
+  padding: 10px;
+  width: 95%;
+  border: 4px solid #5ff9ef;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+  
+  button {
+    padding: 10px 20px;
+    background-color: #f00c0c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+
+    &:hover { background-color: #ff2525; }
+}
+}
+
+/* Race page  */
+body.race {
+    each(@raceCars, {
+        #@{key} {
+            .flip-card-front {
+                width: 400px;
+                height: 300px;
+                background-image: url("@{race_image_path}@{key}.jpg");
+                background-repeat: no-repeat;
+                background-size: 400px 300px;
+            }
+
+            .build p::before {
+                display: block;
+                height: 2em;
+                width: 100%;
+                content: "@{value}";
+            }
+        }
+    })
+
+    each(@raceFocus, {
+        #@{key} {
+            .focus p::before {
+                height: 2em;
+                width: 100%;
+                content: "@{value}";
+                display: block;
+            }
+        }
+    })
+
+    each(@raceTips, {
+        #@{key} {
+            .tip p::before {
+                height: 2em;
+                width: 100%;
+                content: "@{value}";
+                display: block;
+            }
+        }
+    })
+}
+
+/* Off-road  */
+body.offroad {
+    each(@offroadCars, {
+        #@{key} {
+            .flip-card-front {
+                width: 400px;
+                height: 300px;
+                background-image: url("@{offroad_image_path}@{key}.jpg");
+                background-repeat: no-repeat;
+                background-size: 400px 300px;
+            }
+
+            .build p::before {
+                display: block;
+                height: 2em;
+                width: 100%;
+                content: "@{value}";
+            }
+        }
+    })
+
+    each(@offroadTerrain, {
+        #@{key} {
+            .terrain p::before {
+                height: 2em;
+                width: 100%;
+                content: "@{value}";
+                display: block;
+            }
+        }
+    })
+
+    each(@offroadTips, {
+        #@{key} {
+            .tip p::before {
+                height: 2em;
+                width: 100%;
+                content: "@{value}";
+                display: block;
+            }
+        }
+    })
+}
+
+
+
+/* hamburger  */
+
+
+#nav-toggle { display: none; }
+
+
+.hamburger {
+  cursor: pointer;
+  font-size: 22px;
+  padding: 0 10px;
+  color: @rgb_white;
+}
+
+.nav-item { display: inline; }
+
+@media (max-width: 700px) {
+  .nav-item { display: none; }
+
+  #nav-toggle:checked ~ .nav-item {
+    display: inline-block;
+    background: @absolute_blue;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-left: 6px;
+  }
+}
